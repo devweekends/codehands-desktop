@@ -579,3 +579,18 @@ details.demo-details > .body { padding: 0 16px 14px; }
   .chip.config-card select { max-width: 150px; }
 }
 
+
+/* Cost Breakdown Table */
+.cost-breakdown-panel { display: flex; flex-direction: column; gap: 16px; }
+.cost-summary-pills { display: flex; align-items: center; gap: 8px; }
+.cost-cache-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: rgba(32, 201, 151, 0.14); color: #20c997; border: 1px solid rgba(32, 201, 151, 0.3); }
+.cost-table-wrap { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface, rgba(255, 255, 255, 0.02)); }
+.cost-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cost-table th, .cost-table td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+.cost-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+.cost-table th.num, .cost-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.cost-table tfoot td { border-bottom: 0; background: rgba(255, 255, 255, 0.02); }
+.cost-model-id { font-family: var(--mono, monospace); font-size: 12px; padding: 2px 6px; border-radius: 5px; background: rgba(255, 255, 255, 0.05); }
+.cost-cache-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(32, 201, 151, 0.14); color: #20c997; border: 1px solid rgba(32, 201, 151, 0.35); }
+.cost-downgrade-badge { display: inline-flex; align-items: center; margin-left: 8px; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; background: rgba(255, 181, 71, 0.14); color: #ffb547; border: 1px solid rgba(255, 181, 71, 0.35); }
+.cost-cache-miss, .cost-cache-summary { color: var(--muted); font-size: 12px; }

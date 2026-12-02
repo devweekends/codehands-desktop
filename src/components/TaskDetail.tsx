@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { CommandKind, Session } from "@codehands/contracts";
+import { CostBreakdown } from "./CostBreakdown";
 
 export interface DesktopSession extends Session {
   taskId: string;
@@ -13,7 +14,15 @@ export interface SessionEvent {
   id: number;
   sessionId: string;
   eventType: string;
-  payload: { summary?: string; files?: DiffFile[]; from?: string; to?: string; reason?: string; result?: string };
+  payload: {
+    summary?: string;
+    files?: DiffFile[];
+    from?: string;
+    to?: string;
+    reason?: string;
+    result?: string;
+    [key: string]: unknown;
+  };
   ts: string;
 }
 
@@ -30,7 +39,7 @@ interface TaskDetailProps {
   onBack: () => void;
 }
 
-type WorkspaceTab = "execution" | "changes" | "logs" | "artifacts" | "timeline";
+type WorkspaceTab = "execution" | "cost" | "changes" | "logs" | "artifacts" | "timeline";
 
 const EVENT_LABELS: Record<string, string> = {
   "task.claimed": "Task accepted by the local daemon",
@@ -98,6 +107,7 @@ export function TaskDetail({ session, events, onCommand, onBack }: TaskDetailPro
       <nav className="workspace-tabs" aria-label="Task workspace views" role="tablist">
         {([
           ["execution", "Execution"],
+          ["cost", "Cost"],
           ["changes", "Changes"],
           ["logs", "Logs"],
           ["artifacts", "Artifacts"],
@@ -146,6 +156,8 @@ export function TaskDetail({ session, events, onCommand, onBack }: TaskDetailPro
           {session.status === "awaiting_approval" && <div className="approval-bar"><div><strong>Review decision</strong><p>These controls record your decision with the daemon. The current daemon build does not commit or delete worktrees.</p></div><div className="approval-buttons"><button className="btn-secondary reject-button" onClick={() => onCommand("reject")}>Reject task</button><button className="btn-primary" onClick={() => onCommand("approve")}>Record approval</button></div></div>}
         </div>
       </div>}
+
+      {activeTab === "cost" && <CostBreakdown session={session} events={events} />}
 
       {activeTab === "changes" && <section className="workspace-tab-panel" role="tabpanel">
         <div className="diff-toolbar"><div><h2>Changes</h2><p>{files.length} {files.length === 1 ? "file" : "files"} changed <span className="stat-added">+{totalAdded}</span> <span className="stat-removed">−{totalRemoved}</span></p></div><div className="diff-legend"><span><i className="legend-add" /> Added</span><span><i className="legend-remove" /> Removed</span></div></div>
